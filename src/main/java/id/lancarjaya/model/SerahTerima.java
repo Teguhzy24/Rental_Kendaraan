@@ -1,5 +1,8 @@
 package id.lancarjaya.model;
 
-public class SerahTerima {
-    // TODO
+import java.time.LocalDateTime;
+
+public record SerahTerima(int bookingId, int penggunaId, LocalDateTime waktu, int kmAwal,
+        String kondisi, String kelengkapan) {
+
 }
