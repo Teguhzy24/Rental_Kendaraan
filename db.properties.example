@@ -1,4 +1,0 @@
-# Salin menjadi db.properties, lalu sesuaikan dengan MySQL di komputer Anda.
-db.url=jdbc:mysql://localhost:3306/lancarjaya
-db.user=root
-db.password=
