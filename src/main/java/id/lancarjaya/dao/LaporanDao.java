@@ -1,12 +1,12 @@
 package id.lancarjaya.dao;
 
-import id.lancarjaya.model.Kategori;
-
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+
+import id.lancarjaya.model.Kategori;
 
 public interface LaporanDao {
 

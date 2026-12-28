@@ -5,10 +5,7 @@ import javax.swing.JTextField;
 
 import id.lancarjaya.model.Pelanggan;
 
-/**
- * Isian data pelanggan; dipakai di halaman Pelanggan dan dialog "Pelanggan
- * baru" pada Booking.
- */
+/** Isian data pelanggan; dipakai di halaman Pelanggan dan dialog "Pelanggan baru" pada Booking. */
 final class PelangganForm {
 
     private final JTextField nama = new JTextField(18);

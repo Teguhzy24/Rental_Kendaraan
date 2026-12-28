@@ -12,7 +12,7 @@ class PelangganPanel extends JPanel {
     private final JTextField kata = new JTextField(24);
     private final PelangganForm form = new PelangganForm();
     private final Ui.Tabel<Pelanggan> tabel = new Ui.Tabel<>(p -> new Object[]{p.nama(), p.nik(), p.noSim(),
-        p.telepon(), p.alamat(), p.aktif() ? "Aktif" : "Nonaktif"},
+            p.telepon(), p.alamat(), p.aktif() ? "Aktif" : "Nonaktif"},
             "Nama", "NIK", "No. SIM", "Telepon", "Alamat", "Status");
     private final JButton simpan = Ui.tombolUtama("Simpan", this::simpan);
     private final JButton hapus = Ui.tombol("Hapus / Nonaktifkan", this::hapus);

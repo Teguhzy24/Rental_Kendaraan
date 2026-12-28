@@ -1,10 +1,5 @@
 package id.lancarjaya.ui;
 
-class BookingPanel {
-    // TODO
-}
-package id.lancarjaya.ui;
-
 import id.lancarjaya.model.Booking;
 import id.lancarjaya.model.Motor;
 import id.lancarjaya.model.Pelanggan;
@@ -17,7 +12,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-
 import java.util.List;
 
 /** P1 Booking. */
@@ -32,7 +26,7 @@ class BookingPanel extends JPanel {
     private final JLabel rincian = new JLabel();
     private final JButton simpan = Ui.tombolUtama("Simpan booking", this::simpan);
     private final Ui.Tabel<Booking> tabel = new Ui.Tabel<>(b -> new Object[]{b.nomor(), b.namaPelanggan(),
-        b.pelat(), Format.waktu(b.mulai()), Format.waktu(b.selesai()), Format.rupiah(b.total())},
+            b.pelat(), Format.waktu(b.mulai()), Format.waktu(b.selesai()), Format.rupiah(b.total())},
             "No.", "Pelanggan", "Pelat", "Mulai", "Selesai", "Total");
 
     BookingPanel(Layanan layanan, Pengguna pengguna) {
@@ -52,10 +46,10 @@ class BookingPanel extends JPanel {
 
         JPanel tengah = new JPanel(new BorderLayout(0, 8));
         tengah.add(Ui.baris(
-                Ui.tombol("Ganti unit", () -> Ui.periksa(this, ()
-                        -> GantiUnit.ganti(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat))),
-                Ui.tombol("Batalkan booking", () -> Ui.periksa(this, ()
-                        -> GantiUnit.batalkan(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat)))),
+                Ui.tombol("Ganti unit", () -> Ui.periksa(this, () ->
+                        GantiUnit.ganti(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat))),
+                Ui.tombol("Batalkan booking", () -> Ui.periksa(this, () ->
+                        GantiUnit.batalkan(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat)))),
                 BorderLayout.NORTH);
         tengah.add(tabel, BorderLayout.CENTER);
 
@@ -70,7 +64,6 @@ class BookingPanel extends JPanel {
     }
 
     private record Data(List<Pelanggan> pelanggan, List<Motor> motor, List<Booking> booking) {
-
     }
 
     private void muat() {
@@ -84,9 +77,7 @@ class BookingPanel extends JPanel {
         });
     }
 
-    /**
-     * Menampilkan jumlah hari, tarif, diskon, dan total sebelum disimpan.
-     */
+    /** Menampilkan jumlah hari, tarif, diskon, dan total sebelum disimpan. */
     private void hitung() {
         Motor m = (Motor) motor.getSelectedItem();
         if (m == null) {
@@ -161,6 +152,5 @@ class BookingPanel extends JPanel {
     }
 
     private record Hasil(int id, String galat) {
-
     }
 }

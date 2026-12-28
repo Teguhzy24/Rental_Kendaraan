@@ -88,9 +88,19 @@ public class MainFrame extends JFrame {
         return b;
     }
 
+    /** Halaman dibuat ulang setiap dibuka agar datanya selalu terbaru. */
     private void buka(Menu m) {
-        JPanel halaman = new JPanel();
-        halaman.add(new JLabel(m.judul() + " belum dibuat"));
+        JPanel halaman = switch (m) {
+            case PELANGGAN -> new PelangganPanel(layanan);
+            case ARMADA -> new ArmadaPanel(layanan);
+            case BOOKING -> new BookingPanel(layanan, pengguna);
+            case SERAH_TERIMA -> new SerahTerimaPanel(layanan, pengguna);
+            case PENGEMBALIAN -> new PengembalianPanel(layanan, pengguna);
+            case PERAWATAN -> new PerawatanPanel(layanan, pengguna);
+            case CARI_MOTOR -> new CariMotorPanel(layanan);
+            case CARI_BOOKING -> new CariBookingPanel(layanan);
+            case LAPORAN -> new LaporanPanel(layanan);
+        };
         isi.removeAll();
         isi.add(halaman);
         isi.revalidate();

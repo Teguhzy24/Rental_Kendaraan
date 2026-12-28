@@ -9,15 +9,13 @@ import id.lancarjaya.util.Format;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * P2 Serah terima. Hanya booking berstatus Dipesan yang ditampilkan.
- */
+/** P2 Serah terima. Hanya booking berstatus Dipesan yang ditampilkan. */
 class SerahTerimaPanel extends JPanel {
 
     private final Layanan layanan;
     private final Pengguna pengguna;
     private final Ui.Tabel<Booking> tabel = new Ui.Tabel<>(b -> new Object[]{b.nomor(), b.namaPelanggan(),
-        b.pelat(), Format.waktu(b.mulai()), Format.waktu(b.selesai()), Format.rupiah(b.total())},
+            b.pelat(), Format.waktu(b.mulai()), Format.waktu(b.selesai()), Format.rupiah(b.total())},
             "No.", "Pelanggan", "Pelat", "Mulai", "Selesai", "Total");
     private final JLabel info = new JLabel("Pilih booking.");
     private final JCheckBox identitas = new JCheckBox("KTP/SIM C asli diperiksa");
@@ -34,10 +32,10 @@ class SerahTerimaPanel extends JPanel {
 
         JPanel tengah = new JPanel(new BorderLayout(0, 8));
         tengah.add(Ui.baris(
-                Ui.tombol("Ganti unit", () -> Ui.periksa(this, ()
-                        -> GantiUnit.ganti(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat))),
-                Ui.tombol("Batalkan booking", () -> Ui.periksa(this, ()
-                        -> GantiUnit.batalkan(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat)))),
+                Ui.tombol("Ganti unit", () -> Ui.periksa(this, () ->
+                        GantiUnit.ganti(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat))),
+                Ui.tombol("Batalkan booking", () -> Ui.periksa(this, () ->
+                        GantiUnit.batalkan(this, layanan, Ui.wajibPilih(tabel, "booking"), this::muat)))),
                 BorderLayout.NORTH);
         tengah.add(tabel, BorderLayout.CENTER);
 
@@ -53,13 +51,13 @@ class SerahTerimaPanel extends JPanel {
     private void muat() {
         Tugas.jalankan(this, null,
                 () -> layanan.booking.cari("", "", StatusBooking.DIPESAN, null, null), daftar -> {
-                    tabel.isi(daftar);
-                    info.setText("Pilih booking.");
-                    identitas.setSelected(false);
-                    kmAwal.setText("");
-                    kondisi.setText("");
-                    kelengkapan.setText("");
-                });
+            tabel.isi(daftar);
+            info.setText("Pilih booking.");
+            identitas.setSelected(false);
+            kmAwal.setText("");
+            kondisi.setText("");
+            kelengkapan.setText("");
+        });
     }
 
     private void pilih(Booking b) {

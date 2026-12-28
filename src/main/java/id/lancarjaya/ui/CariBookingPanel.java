@@ -20,8 +20,8 @@ class CariBookingPanel extends JPanel {
     private final JSpinner sampai = Ui.pemilihTanggal(LocalDate.now());
     private final JButton cari = Ui.tombolUtama("Cari", this::cari);
     private final Ui.Tabel<Booking> tabel = new Ui.Tabel<>(b -> new Object[]{b.nomor(), b.namaPelanggan(),
-        b.pelat(), Format.waktu(b.mulai()), Format.waktu(b.selesai()), b.hari(),
-        Format.rupiah(b.total()), b.status()},
+            b.pelat(), Format.waktu(b.mulai()), Format.waktu(b.selesai()), b.hari(),
+            Format.rupiah(b.total()), b.status()},
             "No.", "Pelanggan", "Pelat", "Mulai", "Selesai", "Hari", "Total sewa", "Status");
 
     CariBookingPanel(Layanan layanan) {
