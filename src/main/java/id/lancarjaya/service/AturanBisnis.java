@@ -5,10 +5,7 @@ import java.math.RoundingMode;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-/**
- * Perhitungan murni AB-01, AB-02, dan AB-03. Tidak menyentuh basis data
- * sehingga mudah diuji.
- */
+/** Perhitungan murni AB-01, AB-02, dan AB-03. Tidak menyentuh basis data sehingga mudah diuji. */
 public final class AturanBisnis {
 
     private static final long MENIT_PER_HARI = 24 * 60;
@@ -17,17 +14,13 @@ public final class AturanBisnis {
     private AturanBisnis() {
     }
 
-    /**
-     * AB-01. Jadwal yang hanya bersentuhan di ujung bukan bentrok.
-     */
+    /** AB-01. Jadwal yang hanya bersentuhan di ujung bukan bentrok. */
     public static boolean bentrok(LocalDateTime mulaiBaru, LocalDateTime selesaiBaru,
-            LocalDateTime mulaiLama, LocalDateTime selesaiLama) {
+                                  LocalDateTime mulaiLama, LocalDateTime selesaiLama) {
         return mulaiBaru.isBefore(selesaiLama) && selesaiBaru.isAfter(mulaiLama);
     }
 
-    /**
-     * AB-02. Dibulatkan ke atas per 24 jam, minimal 1 hari.
-     */
+    /** AB-02. Dibulatkan ke atas per 24 jam, minimal 1 hari. */
     public static int hariSewa(LocalDateTime mulai, LocalDateTime selesai) {
         if (!selesai.isAfter(mulai)) {
             throw new AturanException("Waktu selesai harus setelah waktu mulai.");
@@ -41,8 +34,8 @@ public final class AturanBisnis {
     }
 
     /**
-     * AB-03. Toleransi 60 menit (sekali). Tiap blok 24 jam penuh = 100% tarif
-     * harian; sisanya 10% per jam (dibulatkan ke atas), maksimal 100%.
+     * AB-03. Toleransi 60 menit (sekali). Tiap blok 24 jam penuh = 100% tarif harian;
+     * sisanya 10% per jam (dibulatkan ke atas), maksimal 100%.
      */
     public static BigDecimal dendaTelat(BigDecimal tarifHarian, long menitTelat) {
         if (menitTelat <= TOLERANSI_MENIT) {
