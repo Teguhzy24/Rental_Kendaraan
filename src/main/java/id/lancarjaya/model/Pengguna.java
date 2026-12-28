@@ -1,5 +1,4 @@
 package id.lancarjaya.model;
 
-public class Pengguna {
-    // TODO
+public record Pengguna(int id, String username, String hash, String salt, Peran peran, boolean aktif) {
 }
