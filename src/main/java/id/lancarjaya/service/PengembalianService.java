@@ -127,32 +127,4 @@ public class PengembalianService {
         });
     }
 
-    /** Pembayaran boleh bertahap. Saat lunas: booking Selesai dan status motor ditentukan (AB-05). */
-    public HasilBayar bayar(int bookingId, int penggunaId, BigDecimal jumlah) {
-        return db.transaksi(c -> {
-            Booking b = Validasi.ada(bookingDao.kunci(c, bookingId), "Booking");
-            if (b.status() != StatusBooking.BERJALAN) {
-                throw new AturanException("Booking ini tidak sedang menunggu pembayaran.");
-            }
-            Tagihan t = muat(c, b);
-            if (t.pengembalian() == null) {
-                throw new AturanException("Catat pengembalian motor terlebih dahulu.");
-            }
-            if (jumlah == null || jumlah.signum() <= 0 || jumlah.compareTo(t.sisa()) > 0) {
-                throw new AturanException("Jumlah bayar harus lebih dari 0 dan tidak melebihi sisa tagihan "
-                        + Format.rupiah(t.sisa()) + ".");
-            }
-            kembaliDao.tambahPembayaran(c, bookingId, penggunaId,
-                    LocalDateTime.now(jam).truncatedTo(ChronoUnit.SECONDS), jumlah);
-            BigDecimal sisa = t.sisa().subtract(jumlah);
-            if (sisa.signum() > 0) {
-                return new HasilBayar(sisa, false, null);
-            }
-            Motor motor = Validasi.ada(motorDao.kunci(c, b.motorId()), "Motor");
-            motor.kembalikan(t.pengembalian().kmAkhir(), t.pengembalian().rusak());
-            motorDao.simpanKeadaan(c, motor);
-            bookingDao.setStatus(c, bookingId, StatusBooking.SELESAI);
-            return new HasilBayar(sisa, true, motor.getStatus());
-        });
-    }
-}
+    
