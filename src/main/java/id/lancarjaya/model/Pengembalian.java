@@ -1,5 +1,7 @@
 package id.lancarjaya.model;
 
-public class Pengembalian {
-    // TODO
+import java.time.LocalDateTime;
+
+public record Pengembalian(int id, int bookingId, int penggunaId, LocalDateTime waktu,
+                           int kmAkhir, boolean rusak) {
 }

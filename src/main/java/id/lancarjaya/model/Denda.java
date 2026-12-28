@@ -1,5 +1,7 @@
 package id.lancarjaya.model;
 
-public class Denda {
-    // TODO
+import java.math.BigDecimal;
+
+/** jenis: TELAT atau KERUSAKAN. */
+public record Denda(String jenis, BigDecimal jumlah, String keterangan) {
 }
