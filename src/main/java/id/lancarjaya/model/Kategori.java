@@ -1,5 +1,16 @@
 package id.lancarjaya.model;
 
 public enum Kategori {
-    // TODO: daftar nilai
+    MATIC("Matic"), MANUAL("Manual");
+
+    private final String label;
+
+    Kategori(String label) {
+        this.label = label;
+    }
+
+    @Override
+    public String toString() {
+        return label;
+    }
 }
