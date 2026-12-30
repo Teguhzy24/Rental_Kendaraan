@@ -28,20 +28,37 @@ import java.util.concurrent.Executors;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Uji terhadap MySQL (rencana uji PRD bagian 12). Memakai server pada db.properties,
- * tetapi membuat database terpisah "lancarjaya_uji" sehingga data aplikasi tidak tersentuh.
+ * Uji terhadap MySQL (rencana uji PRD bagian 12). Memakai server pada
+ * db.properties, tetapi membuat database terpisah "lancarjaya_uji" sehingga
+ * data aplikasi tidak tersentuh.
  */
 class AlurTest {
 
-    /** Jam yang bisa dimajukan untuk menguji keterlambatan. */
+    /**
+     * Jam yang bisa dimajukan untuk menguji keterlambatan.
+     */
     static class JamUji extends Clock {
+
         private Duration geser = Duration.ZERO;
 
-        void maju(Duration d) { geser = geser.plus(d); }
+        void maju(Duration d) {
+            geser = geser.plus(d);
+        }
 
-        @Override public ZoneId getZone() { return ZoneId.systemDefault(); }
-        @Override public Clock withZone(ZoneId z) { return this; }
-        @Override public Instant instant() { return Instant.now().plus(geser); }
+        @Override
+        public ZoneId getZone() {
+            return ZoneId.systemDefault();
+        }
+
+        @Override
+        public Clock withZone(ZoneId z) {
+            return this;
+        }
+
+        @Override
+        public Instant instant() {
+            return Instant.now().plus(geser);
+        }
     }
 
     private static final int PETUGAS = 2;
@@ -62,8 +79,7 @@ class AlurTest {
         String server = p.getProperty("db.url").replaceFirst("/lancarjaya.*$", "/");
         String user = p.getProperty("db.user");
         String sandi = p.getProperty("db.password", "");
-        try (Connection c = DriverManager.getConnection(server + "?allowMultiQueries=true", user, sandi);
-             Statement s = c.createStatement()) {
+        try (Connection c = DriverManager.getConnection(server + "?allowMultiQueries=true", user, sandi); Statement s = c.createStatement()) {
             for (String skrip : new String[]{"sql/schema.sql", "sql/data_uji.sql"}) {
                 s.execute(Files.readString(Path.of(skrip)).replaceAll("\\blancarjaya\\b", "lancarjaya_uji"));
                 while (s.getMoreResults() || s.getUpdateCount() != -1) {
